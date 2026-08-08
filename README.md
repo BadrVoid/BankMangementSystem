@@ -191,15 +191,6 @@ The application uses custom exceptions for business errors such as:
 ================================
 Choose:
 ```
-
-## UML
-
-The UML diagram is available in:
-
-```text
-UML/banking-system.puml
-```
-
 ## Project Goals
 
 This project was built to practice:
