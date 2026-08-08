@@ -1,0 +1,151 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+' =========================
+' Models
+' =========================
+
+abstract class Account {
+    - accountNumber : long
+    - balance : double
+    - owner : Customer
+    + deposit(amount : double)
+    + withdraw(amount : double)
+    + getAccountNumber() : long
+    + getBalance() : double
+    + getOwner() : Customer
+}
+
+class SavingsAccount {
+    - interestRate : double
+    + calculateInterest() : double
+}
+
+class CheckingAccount {
+    - overdraftLimit : long
+    + withdraw(amount : double)
+}
+
+class Customer {
+    - id : long
+    - name : String
+    - email : String
+    - phone : String
+    - accounts : List<Account>
+    + addAccount(account : Account)
+    + removeAccount(account : Account)
+}
+
+class Transaction {
+    - id : long
+    - accountNumber : long
+    - amount : double
+    - transactionType : TransactionType
+    - transactionStatus : TransactionStatus
+    - dateTime : ZonedDateTime
+    - description : String
+}
+
+' =========================
+' Repositories
+' =========================
+
+class AccountRepository
+class CustomerRepository
+class TransactionRepository
+
+' =========================
+' Services
+' =========================
+
+class AccountService
+class CustomerService
+class TransactionService
+class ReportService
+
+' =========================
+' Persistence
+' =========================
+
+class DataManager {
+    + save(object : Object, fileName : String)
+    + load(fileName : String) : Object
+}
+
+' =========================
+' UI
+' =========================
+
+class BankConsole
+class InputValidator
+
+' =========================
+' Enums
+' =========================
+
+enum TransactionType {
+    DEPOSIT
+    WITHDRAW
+}
+
+enum TransactionStatus {
+    COMPLETED
+}
+
+' =========================
+' Inheritance
+' =========================
+
+Account <|-- SavingsAccount
+Account <|-- CheckingAccount
+
+' =========================
+' Model Relationships
+' =========================
+
+Customer "1" o-- "0..*" Account : owns
+Account --> Customer : owner
+
+' =========================
+' Transaction
+' =========================
+
+Transaction --> TransactionType
+Transaction --> TransactionStatus
+
+' =========================
+' Services → Repositories
+' =========================
+
+CustomerService --> CustomerRepository
+
+AccountService --> AccountRepository
+AccountService --> CustomerRepository
+AccountService --> TransactionRepository
+
+TransactionService --> TransactionRepository
+
+ReportService --> CustomerRepository
+ReportService --> AccountRepository
+ReportService --> TransactionRepository
+
+' =========================
+' Repositories → Persistence
+' =========================
+
+AccountRepository --> DataManager
+CustomerRepository --> DataManager
+TransactionRepository --> DataManager
+
+' =========================
+' UI → Services
+' =========================
+
+BankConsole --> CustomerService
+BankConsole --> AccountService
+BankConsole --> TransactionService
+BankConsole --> ReportService
+BankConsole --> InputValidator
+
+@enduml
